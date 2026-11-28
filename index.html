@@ -1,0 +1,176 @@
+<!DOCTYPE html>
+<html lang="zh-Hant">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>AntiGravity 2 新機安裝懶人包與 YouTube 知識庫建置指南</title>
+  <meta name="description" content="整理自三師爸 Sense Bar 知識庫：全新電腦安裝 Google Antigravity 2 後的必裝懶人包清單、一鍵複製給 AI Agent 的安裝指令，以及 YouTube 字幕知識庫建置作業流程。" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;600&family=Noto+Sans+TC:wght@400;500;700&family=Plus+Jakarta+Sans:wght@500;600;700&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+  <header class="site-header">
+    <div class="container">
+      <div class="header-top">
+        <div>
+          <p class="eyebrow">三師爸 Sense Bar 生態系整理 · AntiGravity 2</p>
+          <h1>新機安裝懶人包與 YouTube 知識庫建置指南</h1>
+          <p class="subtitle">
+            依「基礎環境與工作流 → 語音互動 → 雲端連線 → 教學與知識庫建置」分層挑選，可勾選紀錄進度並一鍵複製給 AI Agent 的安裝提示詞。
+          </p>
+        </div>
+        <div class="header-actions">
+          <a class="btn" href="https://github.com/eduworksmart-boop/antigravity-new-pc-guide" target="_blank" rel="noopener noreferrer">
+            GitHub Repository
+          </a>
+          <button id="export-md-btn" class="btn btn-primary" type="button">
+            複製 Markdown 進度清單
+          </button>
+        </div>
+      </div>
+
+      <section class="progress-panel" aria-label="安裝進度">
+        <div class="progress-meta">
+          <span id="progress-text" class="progress-text">已完成 0 / 0 項</span>
+          <div class="progress-track" role="progressbar" aria-valuemin="0" aria-valuemax="100" aria-valuenow="0" id="progress-bar-role">
+            <div id="progress-fill" class="progress-fill"></div>
+          </div>
+        </div>
+        <div class="progress-controls">
+          <label class="toggle-label">
+            <input type="checkbox" id="only-pending-toggle" />
+            只顯示尚未完成
+          </label>
+          <button id="reset-progress-btn" class="btn btn-quiet" type="button">重設勾選</button>
+        </div>
+      </section>
+    </div>
+  </header>
+
+  <main class="container">
+    <section class="filter-bar" aria-label="篩選與搜尋">
+      <div class="search-row">
+        <input
+          id="search-input"
+          class="search-input"
+          type="search"
+          placeholder="搜尋懶人包名稱、用途、GitHub Repo（例如：Hex、NotebookLM、Cloudflare、YouTube）..."
+          aria-label="搜尋懶人包"
+        />
+      </div>
+      <div class="chip-groups">
+        <div class="chip-group" id="layer-filters" role="group" aria-label="依層級篩選">
+          <button class="chip active" data-layer="all" type="button">全部層級</button>
+          <button class="chip" data-layer="1" type="button">第 1 層：起手必裝</button>
+          <button class="chip" data-layer="2" type="button">第 2 層：語音效率</button>
+          <button class="chip" data-layer="3" type="button">第 3 層：雲端連接</button>
+          <button class="chip" data-layer="4" type="button">第 4 層：教學加值</button>
+        </div>
+        <div class="chip-group" id="priority-filters" role="group" aria-label="依優先度篩選">
+          <button class="chip active" data-priority="all" type="button">全部優先度</button>
+          <button class="chip" data-priority="must" type="button">必裝</button>
+          <button class="chip" data-priority="rec" type="button">推薦</button>
+          <button class="chip" data-priority="opt" type="button">選裝</button>
+        </div>
+      </div>
+    </section>
+
+    <div id="catalog-root" aria-live="polite"></div>
+
+    <section class="workflow-section" id="youtube-vault-workflow" aria-labelledby="yt-workflow-heading">
+      <div class="section-header">
+        <div>
+          <h2 class="section-title" id="yt-workflow-heading">五、建立「三師爸 AI Agent 教學影片」YouTube 知識庫作業流程</h2>
+          <p class="section-desc">
+            基於 <a href="https://github.com/mathruffian-dot/sensebar-agent-knowledge-vault-builder" target="_blank" rel="noopener noreferrer">mathruffian-dot/sensebar-agent-knowledge-vault-builder</a> 與 NotebookLM 增量同步機制
+          </p>
+        </div>
+        <button id="copy-vault-prompt-btn" class="btn btn-copy" type="button" style="flex: 0 0 auto;">
+          複製一鍵建庫提示詞
+        </button>
+      </div>
+
+      <div class="workflow-steps">
+        <article class="step-card">
+          <span class="step-badge">STEP 01</span>
+          <h3 class="step-title">複製倉庫與安裝字幕抓取工具</h3>
+          <p class="step-text">在新電腦建立環境並安裝 <code>yt-dlp</code>，或直接將倉庫交給 AntiGravity 讀 <code>README.md</code> 執行。</p>
+          <pre class="code-block"><code>git clone https://github.com/mathruffian-dot/sensebar-agent-knowledge-vault-builder.git
+cd sensebar-agent-knowledge-vault-builder
+pip install yt-dlp</code></pre>
+        </article>
+
+        <article class="step-card">
+          <span class="step-badge">STEP 02</span>
+          <h3 class="step-title">掃描頻道並依關鍵字篩選影片</h3>
+          <p class="step-text">抓取 <code>@sensebar</code> 頻道清單並篩選 <code>claude / codex / antigravity / opencode / agent</code> 影片。</p>
+          <pre class="code-block"><code>python extract_videos.py
+# 輸出 sensebar_ai_urls.txt 與影片目錄</code></pre>
+        </article>
+
+        <article class="step-card">
+          <span class="step-badge">STEP 03</span>
+          <h3 class="step-title">批次下載字幕與 VTT 清洗去重</h3>
+          <p class="step-text">移除時間軸、HTML 標籤與自動字幕捲動重複行，產出附原始影片連結的乾淨 Markdown。</p>
+          <pre class="code-block"><code>python download_all_subs.py
+# 清洗後輸出至字幕資料夾</code></pre>
+        </article>
+
+        <article class="step-card">
+          <span class="step-badge">STEP 04</span>
+          <h3 class="step-title">歸檔三層式 Vault 與定期重組</h3>
+          <p class="step-text">將乾淨逐字稿放入 <code>Clipping/</code>，排程讓 Agent 摘要萃取到 <code>知識庫/</code>、更新 MOC 與 <code>Sync_NotebookLM_來源同步清冊.md</code> 增量比對。</p>
+        </article>
+      </div>
+
+      <div class="vault-grid" aria-label="三層式知識庫結構">
+        <div class="vault-box">
+          <h3>Clipping/</h3>
+          <p>外部來源層：放置洗好的 YouTube 逐字稿 `.md`，保持<strong>唯讀不修改</strong>。</p>
+        </div>
+        <div class="vault-box">
+          <h3>創作庫/</h3>
+          <p>個人創作層：放置自己的講稿、教案與投影片草稿，保留原始創作脈絡。</p>
+        </div>
+        <div class="vault-box">
+          <h3>知識庫/</h3>
+          <p>Agent 維護層：萃取主題筆記、<code>00_...MOC.md</code> 總索引、同步清冊與異動日誌。</p>
+        </div>
+      </div>
+    </section>
+
+    <section class="section-block" aria-labelledby="tips-heading">
+      <div class="section-header">
+        <h2 class="section-title" id="tips-heading">新機安裝小提醒（實戰心法）</h2>
+      </div>
+      <div class="tips-grid">
+        <article class="tip-card">
+          <h3>1. 先備齊四項基礎環境</h3>
+          <p>新電腦建議先裝好 <strong>Git</strong>、<strong>GitHub CLI (<code>gh</code>)</strong>、<strong>Node.js</strong> 與 <strong><code>uv</code>（搭配 Python 3.12）</strong>，後面懶人包幾乎都能一次順利跑過。</p>
+        </article>
+        <article class="tip-card">
+          <h3>2. AntiGravity 2 建議起手設定</h3>
+          <p>桌面版模式選 <strong>Software Engineering</strong>，權限依習慣設 Auto，並開啟內建瀏覽器（Built-in Browser）以利跑 OAuth 授權流程。</p>
+        </article>
+        <article class="tip-card">
+          <h3>3. 安全與隱私紅線</h3>
+          <p>切勿把任何 API Key、OAuth Token、Cookie、大量原始字幕檔或學生個人資料提交到公開 GitHub Repo。</p>
+        </article>
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <div class="container footer-inner">
+      <span>整理來源：三師爸 Sense Bar 知識庫與 GitHub 開源專案</span>
+      <span>進度自動儲存於本機瀏覽器 <code>localStorage</code></span>
+    </div>
+  </footer>
+
+  <div id="toast" class="toast" role="status" aria-live="polite"></div>
+
+  <script src="app.js"></script>
+</body>
+</html>

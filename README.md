@@ -1,0 +1,83 @@
+# AntiGravity 2 新機安裝懶人包與 YouTube 知識庫建置建議清單
+
+> 線上互動版清單（可勾選安裝進度、搜尋篩選、一鍵複製給 AI Agent 的提示詞）：  
+> **https://eduworksmart-boop.github.io/antigravity-new-pc-guide/**
+
+在一台**全新電腦安裝完 Google Antigravity 2 之後**，建議採用「**先基礎環境與工作流 → 再語音輸入與雲端連線 → 最後依教學需求選裝**」的順序安裝，避免一次裝太多用不到的外部服務而卡關。
+
+---
+
+## 一、新機起手必裝（第 1 層：環境、基礎連線與開工／收工）
+
+| 優先度 | 名稱 | 用途說明 | GitHub 連結 |
+| :---: | :--- | :--- | :--- |
+| ⭐⭐⭐ 必裝 | **AntiGravity 專屬懶人包（精簡 6 合 1）** | 整合 NotebookLM、GitHub、Firebase、生圖、工作流與 Obsidian 筆記（直接讀寫 vault，不裝 MCPVault）。交給 Agent 讀 `SKILL.md` 即可挑選安裝。 | [mathruffian-dot/antigravity-lazy-pack](https://github.com/mathruffian-dot/antigravity-lazy-pack) |
+| ⭐⭐⭐ 必裝 | **跨裝置管理三技能（AntiGravity 2 版）** | 提供 `project-init`、`startup`、`shutdown` 三個技能，讓不同電腦與雲端 VM 之間能無縫接續專案進度與 Git 同步。 | [mathruffian-dot/cross-device-agent-skills-antigravity2](https://github.com/mathruffian-dot/cross-device-agent-skills-antigravity2) |
+| ⭐⭐ 推薦 | **AntiGravity 2 完整版懶人包（15 技能）** | 涵蓋 `00-env-setup`（環境快篩）、`02-essentials`、GitHub、Obsidian、第二大腦、Supabase、Firebase、本機 Ollama、Gemini API、Chezmoi 跨機同步等 15 個獨立技能，建議按需挑選。 | [mathruffian-dot/codex-lazy-packs-antigravity2](https://github.com/mathruffian-dot/codex-lazy-packs-antigravity2) |
+| ⭐⭐ 推薦 | **教師核心 Python 工具包（EP03）** | 內含 Windows 一鍵腳本與 `AGENT_SETUP_教學檔案處理工具包.md`，自動建 Python 3.12 `.venv` 並裝好 10 項處理 Word / PDF / Excel / 考卷的核心套件（刻意避開易卡住的編譯地雷）。 | [mathruffian-dot/ai-agent-ep03](https://github.com/mathruffian-dot/ai-agent-ep03) |
+
+---
+
+## 二、語音輸入與語音回覆（第 2 層：提升對話效率）
+
+| 優先度 | 名稱 | 用途說明 | GitHub 連結 |
+| :---: | :--- | :--- | :--- |
+| ⭐⭐⭐ 必裝 | **Hex 免費本地語音輸入（台灣繁中版）** | 免費、美國團隊開發的本機語音聽寫工具，三師爸已整合 OpenCC `s2twp`（自動轉台灣繁體用語）並避開 Windows 注音 `Ctrl+Space` 熱鍵衝突，Windows 一行即可安裝。 | [mathruffian-dot/hex-zh-hant](https://github.com/mathruffian-dot/hex-zh-hant) |
+| ⭐ 選裝 | **Agent 免費語音回覆技能（Edge-TTS）** | 讓 AntiGravity 用台灣中文語音（預設 `zh-TW-YunJheNeural`）直接唸出結論與下一步，免 API Key、首聲約 1–2 秒、行內播放不跳視窗。 | [mathruffian-dot/agent-speak-skill](https://github.com/mathruffian-dot/agent-speak-skill) |
+
+---
+
+## 三、外部知識庫與免費網站／資料庫（第 3 層：雲端連接器）
+
+| 優先度 | 名稱 | 用途說明 | GitHub 連結 |
+| :---: | :--- | :--- | :--- |
+| ⭐⭐ 推薦 | **NotebookLM MCP 懶人包（AntiGravity 版）** | 讓 AntiGravity 直接建立筆記本、加來源、提問與生成簡報／音訊；內附 Windows 繁中 `cp950` 避坑指南與桌面版／CLI 雙設定檔路徑說明（需注意應使用 `--python 3.12`）。 | [mathruffian-dot/notebooklm-mcp-lazy-pack](https://github.com/mathruffian-dot/notebooklm-mcp-lazy-pack) |
+| ⭐⭐ 推薦 | **Cloudflare Workers + D1 一句話連接包** | 透過瀏覽器 OAuth 授權一次，即可免費擁有公開網頁託管（Workers）＋ SQL 資料庫（D1），適合快速上架課堂互動網頁與文字雲。 | [mathruffian-dot/agent-connect-lazy-pack](https://github.com/mathruffian-dot/agent-connect-lazy-pack) |
+
+---
+
+## 四、教學與專案實作加值包（第 4 層：依需求選裝）
+
+| 優先度 | 名稱 | 用途說明 | GitHub 連結 |
+| :---: | :--- | :--- | :--- |
+| ⭐⭐ 推薦 | **三師爸頻道 YouTube 知識庫建置流** | 用 `yt-dlp` 擷取 `@sensebar` AI 影片字幕、清洗去重成 Markdown，並建立三層式 Obsidian 第二大腦資料庫（詳細流程見第五節）。 | [mathruffian-dot/sensebar-agent-knowledge-vault-builder](https://github.com/mathruffian-dot/sensebar-agent-knowledge-vault-builder) |
+| ⭐⭐ 推薦 | **教師研習綜合包（含語音容錯規則）** | 內含 `voice-input-normalization`（語音輸入錯字與音譯容錯規則）、`slide-setup`、`video-workflow` 等可搬移的 `.agents/skills/` 技能與最小專案規則範本。 | [mathruffian-dot/chatgpt-app-ai-agent-workshop-kit-antigravity2](https://github.com/mathruffian-dot/chatgpt-app-ai-agent-workshop-kit-antigravity2) |
+| ⭐ 選裝 | **Gemini Gem 升級 Skill 工具包** | 把原本存在 Google Drive / Gemini 裡的舊有 Gem 自動盤點並升級成可攜帶的 Agent Skill（`SKILL.md`）。 | [mathruffian-dot/gem-to-skill-kit](https://github.com/mathruffian-dot/gem-to-skill-kit) |
+| ⭐ 選裝 | **GAS 與 Google Classroom 自動化套件** | 透過 `clasp` 讓 Agent 直接讀寫與部署 Google Apps Script（不用再手動複製貼上），或代理 Google Classroom 派發／批改作業。 | [mathruffian-dot/clasp-gas-skill](https://github.com/mathruffian-dot/clasp-gas-skill)<br>[mathruffian-dot/classroom-agent-kit-antigravity2](https://github.com/mathruffian-dot/classroom-agent-kit-antigravity2) |
+| ⭐ 選裝 | **RDQ 需求探索四象限法** | 在動工大型專案前用結構化訪談產出一頁規格卡，防止 AI 猜錯需求做白工。 | [mathruffian-dot/rdq-skill](https://github.com/mathruffian-dot/rdq-skill) |
+
+---
+
+## 五、建立「三師爸 AI Agent 教學影片」YouTube 知識庫作業流程
+
+依據 [`sensebar-agent-knowledge-vault-builder`](https://github.com/mathruffian-dot/sensebar-agent-knowledge-vault-builder) 與知識庫架構，完整建置與維護流程分為 **5 個步驟**：
+
+```mermaid
+flowchart TD
+    A["1. 掃描頻道與篩選網址<br/>extract_videos.py"] --> B["2. 下載字幕與 VTT 清洗去重<br/>download_all_subs.py"]
+    B --> C["3. 歸檔至三層式 Vault<br/>Clipping / 創作庫 / 知識庫"]
+    C --> D["4. 週期性知識萃取與重組<br/>更新 MOC 與雙向連結"]
+    D --> E["5. 接軌 NotebookLM 增量同步<br/>比對 Sync 清冊避免重複抓取"]
+```
+
+1. **複製倉庫並準備抓取環境**：
+   ```bash
+   git clone https://github.com/mathruffian-dot/sensebar-agent-knowledge-vault-builder.git
+   cd sensebar-agent-knowledge-vault-builder
+   pip install yt-dlp
+   ```
+2. **篩選頻道影片並匯出清單**：執行 `extract_videos.py`，依關鍵字篩選 `@sensebar` 頻道 AI Agent 影片，產出 `sensebar_ai_urls.txt` 與 `sensebar_ai_videos.md`。
+3. **批次下載字幕並清洗成乾淨逐字稿**：執行 `download_all_subs.py`，移除時間軸、HTML 標籤與 YouTube 自動字幕重複捲動行，輸出乾淨的 `.md` 逐字稿。
+4. **建立三層式知識庫資料夾**：
+   - `Clipping/`：存放外部影片逐字稿（**唯讀不修改**）。
+   - `創作庫/`：存放自己的教材、講稿與腳本（**唯讀不修改**）。
+   - `知識庫/`：由 Agent 維護的結構化知識、總索引 `00_...MOC.md` 與異動日誌 `Log_知識庫重組異動日誌.md`。
+5. **建立「定期重組＋NotebookLM 增量同步」機制**：定期掃描 `Clipping/` 新檔案更新至 `知識庫/`；若搭配 NotebookLM MCP，建議維護 `Sync_NotebookLM_來源同步清冊.md` 比對 `source_id` 差集做增量同步。
+
+---
+
+## 💡 新機安裝小提醒
+
+1. **怎麼裝最省事？** 在 AntiGravity 開新對話把 Repo 網址貼給它，請它 **「先讀裡面的 `README.md` / `AGENTS.md` / `SKILL.md`，檢查環境後再帶我一步步安裝」** 即可。
+2. **基礎環境工具先備齊**：新電腦建議先裝好 **Git**、**GitHub CLI (`gh`)**、**Node.js** 與 **`uv`（搭配 Python 3.12）**。
+3. **Antigravity 起手設定**：桌面版模式建議選 **`Software Engineering`**、權限依習慣設 `Auto`、開啟內建瀏覽器（`Built-in Browser`）方便跑 OAuth 授權；同時切記**不要把任何 API Key、Token、Cookie 或學生個資放進公開 GitHub Repo**。

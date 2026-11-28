@@ -1,0 +1,13 @@
+.DS_Store
+Thumbs.db
+desktop.ini
+*.tmp
+~$*
+.env
+.env.*
+*.key
+*.pem
+*.token
+credentials.*
+secrets/
+node_modules/
