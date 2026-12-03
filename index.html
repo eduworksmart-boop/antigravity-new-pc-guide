@@ -3,7 +3,7 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>AntiGravity 2 新機安裝懶人包與 YouTube 知識庫建置指南</title>
+  <title>Codex 與 Antigravity 新機安裝指南</title>
   <meta name="description" content="整理自三師爸 Sense Bar 知識庫：全新電腦安裝 Google Antigravity 2 後的必裝懶人包清單、一鍵複製給 AI Agent 的安裝指令，以及 YouTube 字幕知識庫建置作業流程。" />
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
@@ -16,7 +16,7 @@
       <div class="header-top">
         <div>
           <p class="eyebrow">三師爸 Sense Bar 生態系整理 · AntiGravity 2</p>
-          <h1>新機安裝懶人包與 YouTube 知識庫建置指南</h1>
+          <h1>Codex 與 Antigravity 新機安裝指南</h1>
           <p class="subtitle">
             依「基礎環境與工作流 → 語音互動 → 雲端連線 → 教學與知識庫建置」分層挑選，可勾選紀錄進度並一鍵複製給 AI Agent 的安裝提示詞。
           </p>
@@ -72,6 +72,58 @@
         </article>
       </div>
       <p class="section-desc">完成所需項目後，繼續使用下方清單。不要將 API 金鑰、登入資訊或個人資料貼到公開儲存庫。</p>
+    </section>
+
+
+
+    <section class="section-block" id="codex-guide" aria-labelledby="codex-guide-heading">
+      <div class="section-header"><div>
+        <h2 class="section-title" id="codex-guide-heading">Codex 新機安裝與專案工作流</h2>
+        <p class="section-desc">從基礎安裝開始，其他項目依需要選用。帳號登入與授權由本人完成；勾選進度保存在這個瀏覽器，與下方 Antigravity 清單分開計算。</p>
+      </div></div>
+      <div class="tips-grid">
+        <article class="tip-card">
+          <h3>一、基礎安裝</h3>
+          <p><label><input type="checkbox" data-codex-step="app"> Codex 桌面程式</label>：準備 <a href="https://chatgpt.com/" target="_blank" rel="noopener noreferrer">ChatGPT 帳號</a>，前往 <a href="https://openai.com/codex/" target="_blank" rel="noopener noreferrer">Codex 官方網站</a>取得安裝入口，登入後開啟工作資料夾。</p>
+          <p><label><input type="checkbox" data-codex-step="git"> Git 版本管理</label>：<a href="https://git-scm.com/downloads/win" target="_blank" rel="noopener noreferrer">下載 Git for Windows</a>，用來記錄專案變更。</p>
+          <p><label><input type="checkbox" data-codex-step="gh"> GitHub CLI 與登入</label>：<a href="https://cli.github.com/" target="_blank" rel="noopener noreferrer">下載 GitHub CLI</a>；需要連接 GitHub 時，再由本人執行 <code>gh auth login</code> 登入。</p>
+          <p><label><input type="checkbox" data-codex-step="tools"> 文件、簡報、試算表與瀏覽器</label>：在 Codex 中確認需要的工具或外掛是否可用；可用性依帳號與環境而異。<a href="https://developers.openai.com/codex/" target="_blank" rel="noopener noreferrer">Codex 說明</a></p>
+        </article>
+        <article class="tip-card">
+          <h3>二、專案與知識管理</h3>
+          <p><label><input type="checkbox" data-codex-step="obsidian"> Obsidian 筆記庫</label>：<a href="https://obsidian.md/download" target="_blank" rel="noopener noreferrer">下載 Obsidian</a>，開啟或建立自己的筆記庫並指定專案筆記位置。</p>
+          <p><label><input type="checkbox" data-codex-step="rdq"> RDQ 需求訪談技能</label>：依需要使用第三方 <a href="https://github.com/mathruffian-dot/rdq-skill-chatgpt-app" target="_blank" rel="noopener noreferrer">RDQ 技能原始倉庫</a>，先閱讀安裝與權限說明，並避免覆蓋既有技能。</p>
+          <p><label><input type="checkbox" data-codex-step="init"> 技能與專案初始化</label>：檢查可用技能，建立專案資料夾、<code>AGENTS.md</code> 與交接資料；參閱 <a href="https://developers.openai.com/codex/" target="_blank" rel="noopener noreferrer">Codex 文件</a>。</p>
+          <p><label><input type="checkbox" data-codex-step="workflow"> 開工與收工流程</label>：開工讀取規範與進度；收工檢查變更、更新交接，依指示同步。同步不等於獨立備份。</p>
+        </article>
+        <article class="tip-card">
+          <h3>三、依需求選用</h3>
+          <p><label><input type="checkbox" data-codex-step="notebooklm"> NotebookLM 連接</label>：先登入 <a href="https://notebooklm.google.com/" target="_blank" rel="noopener noreferrer">NotebookLM</a>；第三方 <a href="https://github.com/jacob-bd/notebooklm-mcp-cli" target="_blank" rel="noopener noreferrer">CLI / MCP 專案</a>須分別確認連線與授權。</p>
+          <p><label><input type="checkbox" data-codex-step="firebase"> Firebase 雲端服務</label>：需要資料庫或雲端功能時，再參考 <a href="https://firebase.google.com/docs/cli" target="_blank" rel="noopener noreferrer">Firebase CLI 安裝說明</a>與計費設定。</p>
+          <p><label><input type="checkbox" data-codex-step="google"> Google Drive、日曆與 Gmail</label>：依工作需要連接帳號並先測試讀取；可參閱 <a href="https://support.google.com/drive/" target="_blank" rel="noopener noreferrer">Google Drive 說明</a>。</p>
+          <p><label><input type="checkbox" data-codex-step="youtube"> YouTube 字幕工具</label>：依需要參考 <a href="https://github.com/yt-dlp/yt-dlp/wiki/Installation" target="_blank" rel="noopener noreferrer">yt-dlp 安裝指南</a>，並確認來源使用權與服務限制。</p>
+        </article>
+      </div>
+      <div class="tip-card" style="margin-top:1rem">
+        <h3>三師爸影片與原始懶人包</h3>
+        <p><a href="https://www.youtube.com/watch?v=0IKrl7nNIM0">EP01：Codex 初學與專案初始化</a> · <a href="https://www.youtube.com/watch?v=5FM_O66g2Ng">EP02：必備技能與外掛</a> · <a href="https://www.youtube.com/watch?v=VEbBbFubCZ8">EP03：GitHub 與 Obsidian</a> · <a href="https://www.youtube.com/watch?v=BN40JSi1EBk">EP04：Firebase 與工作流程</a> · <a href="https://www.youtube.com/watch?v=GDL5IMXqEKo">EP05：其他功能</a></p>
+        <p><a href="https://github.com/mathruffian-dot/codex-lazy-packs">Codex 懶人包總倉庫</a> · <a href="https://github.com/mathruffian-dot/rdq-skill-chatgpt-app">RDQ 技能與安裝說明</a> · <a href="https://codex-new-pc-guide.expertwarbler4.chatgpt.site/">原 Codex 新機指南</a></p>
+        <p>RDQ 使用順序：說明任務、回答關鍵問題、審閱規格卡，確認後再動工。不要分享密碼、Cookie 或金鑰。</p>
+      </div>
+      <script>
+        (() => {
+          const key = "combined_codex_checklist_v1";
+          let saved = {};
+          try { saved = JSON.parse(localStorage.getItem(key) || "{}") || {}; } catch (_) {}
+          document.querySelectorAll("[data-codex-step]").forEach((box) => {
+            box.checked = saved[box.dataset.codexStep] === true;
+            box.addEventListener("change", () => {
+              saved[box.dataset.codexStep] = box.checked;
+              try { localStorage.setItem(key, JSON.stringify(saved)); } catch (_) {}
+            });
+          });
+        })();
+      </script>
     </section>
 
 
