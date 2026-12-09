@@ -70,7 +70,7 @@
         </article>
         <article class="tip-card"><h3>04｜安裝 Obsidian 與開啟筆記庫</h3>
           <p>使用專案筆記或第二大腦時，先安裝 Obsidian，建立新筆記庫或開啟既有 Vault，再確認實際資料夾位置。若使用雲端同步，先確認檔案已可在電腦上使用。使用本機筆記不必先申請 Obsidian 帳號。</p>
-          <p><strong>先確認你使用哪個筆記庫：</strong>本指南的使用者有既存於 iCloud Drive 的 Vault；部分第三方懶人包則以 Google Drive 中的新 Vault 為例。兩種是不同的做法，有既有筆記時應先確認資料夾位置，不必為了照教學而另建一套或搬移。</p>
+          <p><strong>先確認筆記庫位置：</strong>可在 Google Drive 的「我的雲端硬碟」建立 <code>2ndbrain</code>，在 Obsidian 選「開啟資料夾作為筆記庫」。既有筆記先確認完整下載，複製並核對後再切換；磁碟代號依電腦及登入帳號而異。</p>
           <p><strong>AI Agent 連接：</strong>部分 Claude Code 懶人包使用 mcpvault，但是否需要 MCP 取決於所用 Agent、既有工具與權限。如果 Agent 已能安全讀寫指定的本機 Vault，先確認既有設定，再決定是否新增連接；不要直接覆蓋設定或將敏感資料放入公開倉庫。</p>
           <p><strong>同步與備份：</strong>選擇適合自己的同步方式，確認檔案已下載並完成同步。Obsidian 官方提醒 iCloud Drive 在 Windows 上可能發生檔案重複或損毀；多裝置編輯前後檢查同步狀態，並保留獨立備份。<a href="https://obsidian.md/help/Getting+started/Sync+your+notes+across+devices" target="_blank" rel="noopener noreferrer">查看 Obsidian 官方同步說明</a></p>
           <p><a href="https://obsidian.md/download" target="_blank" rel="noopener noreferrer">下載 Obsidian 桌面版</a> · <a href="https://help.obsidian.md/vault" target="_blank" rel="noopener noreferrer">認識筆記庫</a></p>
@@ -89,6 +89,28 @@
         </article>
       </div>
       <p class="section-desc">校用帳號可能受管理員限制；安裝第三方工具與技能前請閱讀來源及權限說明。完成準備後，繼續使用下方兩套安裝清單。</p>
+    </section>
+
+    <section class="section-block" id="obsidian-handoff" aria-labelledby="obsidian-handoff-heading">
+      <div class="section-header"><div>
+        <h2 class="section-title" id="obsidian-handoff-heading">Obsidian：Google Drive 與 iPhone 交接</h2>
+        <p class="section-desc">以 Windows 的 Google Drive 筆記庫為主，iPhone 使用獨立本機筆記庫；先測通，再處理既有資料。</p>
+      </div></div>
+      <div class="tips-grid">
+        <article class="tip-card"><h3>1｜電腦建立與測試</h3>
+          <p>登入預定的 Google 帳號，在「我的雲端硬碟」建立 <code>2ndbrain</code>，用 Obsidian 開啟該資料夾。新增一篇測試筆記，確認 Google Drive 網頁版出現該檔案；將筆記庫設為可離線使用，並等待同步完成。</p>
+        </article>
+        <article class="tip-card"><h3>2｜iPhone 連線（選用）</h3>
+          <p>Google Drive 並非 Obsidian 在 iOS 上的官方支援同步方式。可在 iPhone 建立不使用 iCloud 的本機筆記庫，選用社群外掛 <a href="https://community.obsidian.md/plugins/gsync" target="_blank" rel="noopener noreferrer">GSync</a>；依外掛說明建立 Google Cloud OAuth 用戶端並登入。Google Drive 路徑須與資料夾名稱完全相同。</p>
+          <p>GSync 要求完整 Google Drive 存取權，請先審閱授權；它是雙向同步，可關閉刪除同步。電腦端已有 Google Drive 桌面版時，不要再對同一筆記庫啟用 GSync。憑證、密鑰及權杖不要分享或提交公開儲存庫。</p>
+          <p>Google OAuth 測試狀態可能約七天後需要重新授權；同步時保持手機 Obsidian 開啟，核對測試筆記及附件。</p>
+        </article>
+        <article class="tip-card"><h3>3｜既有筆記交接</h3>
+          <p>先保留原筆記庫，確認來源檔案已下載；複製筆記與附件至新庫，核對檔案數量及內容，再檢查雲端上傳和手機閱讀。先保留新庫的 <code>.obsidian</code> 設定，避免覆蓋外掛或裝置設定。</p>
+          <p>更新各專案的駕駛艙與開工／收工設定，指向新庫。舊 iCloud 庫只是切換時的副本，不會自動跟新庫同步；同步服務也不取代獨立版本備份。</p>
+        </article>
+      </div>
+      <p class="section-desc">實作經驗：已測試電腦建立筆記、Google Drive 上傳及 iPhone 開啟筆記；完整檔案與附件仍需依自己的裝置逐項驗證。<a href="https://obsidian.md/help/sync-notes" target="_blank" rel="noopener noreferrer">Obsidian 官方同步說明</a></p>
     </section>
 
 
@@ -295,3 +317,4 @@ pip install yt-dlp</code></pre>
   <script src="app.js"></script>
 </body>
 </html>
+
