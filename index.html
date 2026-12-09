@@ -109,8 +109,29 @@
           <p>先保留原筆記庫，確認來源檔案已下載；複製筆記與附件至新庫，核對檔案數量及內容，再檢查雲端上傳和手機閱讀。先保留新庫的 <code>.obsidian</code> 設定，避免覆蓋外掛或裝置設定。</p>
           <p>更新各專案的駕駛艙與開工／收工設定，指向新庫。舊 iCloud 庫只是切換時的副本，不會自動跟新庫同步；同步服務也不取代獨立版本備份。</p>
         </article>
+        <article class="tip-card"><h3>4｜筆記與附件的預設位置</h3>
+          <p>在 Obsidian「設定 → 檔案與連結」，新建筆記可先選「儲存庫的根目錄」，再按主題整理；外部來源的 <code>Clipping</code> 不必設為一般筆記的預設位置。</p>
+          <p>想集中管理圖片與其他附件時，在筆記庫建立 <code>附件</code> 資料夾，將「新附件的預設位置」選為指定資料夾，路徑填 <code>附件</code>。此設定影響之後新增的附件，不會自動搬移既有檔案。</p>
+          <p>內部連結可保留「以儘可能簡短的形式插入」；開啟「始終更新內部連結」後，重新命名或移動檔案時可自動更新連結。也可保留關閉，每次自行確認。</p>
+        </article>
       </div>
       <p class="section-desc">實作經驗：已測試電腦建立筆記、Google Drive 上傳及 iPhone 開啟筆記；完整檔案與附件仍需依自己的裝置逐項驗證。<a href="https://obsidian.md/help/sync-notes" target="_blank" rel="noopener noreferrer">Obsidian 官方同步說明</a></p>
+    </section>
+
+    <section class="section-block" id="weekly-videos" aria-labelledby="weekly-videos-heading">
+      <div class="section-header"><div>
+        <h2 class="section-title" id="weekly-videos-heading">定期搜尋三師爸 AI 新影片</h2>
+        <p class="section-desc">來源清冊記錄已收錄的內容，不會自行掃描頻道；可依需要設定定期檢查。</p>
+      </div></div>
+      <div class="tips-grid">
+        <article class="tip-card"><h3>每週搜尋與去重</h3>
+          <p>在支援排程的 Agent 指定每週一次，搜尋 <a href="https://www.youtube.com/@sensebar/videos" target="_blank" rel="noopener noreferrer">三師爸 Sense Bar 頻道</a>的 AI、Codex、Antigravity 等相關影片，並依影片網址比對 NotebookLM 來源清冊與 Obsidian 既有筆記。</p>
+          <p>回報未收錄影片的標題、日期及連結；搜尋失敗時說明原因。安排本機執行時，確認電腦及排程工具可在指定時間運作。</p>
+        </article>
+        <article class="tip-card"><h3>搜尋與匯入分開驗證</h3>
+          <p>單純的定期搜尋只提供清單，不會自動把影片加入 NotebookLM 或 Obsidian。要建立增量匯入，須另外設定來源讀取、重複檢查與筆記寫入，並驗證登入狀態及執行結果。</p>
+        </article>
+      </div>
     </section>
 
 
@@ -317,4 +338,5 @@ pip install yt-dlp</code></pre>
   <script src="app.js"></script>
 </body>
 </html>
+
 
