@@ -76,8 +76,23 @@ flowchart TD
 
 ---
 
+## Obsidian：Google Drive 與 iPhone 交接
+
+以下以 Google Drive 為電腦主筆記庫，iPhone 使用獨立本機筆記庫：
+
+1. 在 Google Drive 的「我的雲端硬碟」建立 `2ndbrain`，用 Obsidian 的「開啟資料夾作為筆記庫」開啟。新增測試筆記，確認雲端出現檔案；設定離線可用並等待同步完成。磁碟代號依電腦而異。
+2. 如有既有 iCloud 筆記庫，先確認來源已下載並保留原檔，複製筆記與附件後逐檔核對，再確認雲端上傳及手機閱讀；避免直接覆蓋新庫的 `.obsidian` 設定。
+3. iPhone 的 Obsidian 可建立不使用 iCloud 的本機筆記庫，選用 [GSync 社群外掛](https://community.obsidian.md/plugins/gsync)。依外掛說明建立 Google Cloud OAuth 用戶端、登入並指定完全一致的 Google Drive 資料夾名稱。
+4. GSync 要求完整 Google Drive 存取權，請審閱權限；同步是雙向的，可關閉刪除同步。電腦端若由 Google Drive 桌面版同步，勿在同一電腦對該筆記庫再啟用 GSync。OAuth 測試狀態可能約七天後需要重新授權；不要公開密鑰或權杖。
+5. 驗證測試筆記、既有筆記及附件後，將各專案駕駛艙與開工／收工設定改指新庫。iCloud 舊庫不會自動跟新庫更新；同步不等於獨立版本備份。
+
+實作中已測通電腦上傳及 iPhone 開啟筆記；完整檔案與附件仍需逐項驗證。Google Drive 不是 Obsidian 在 iOS 上官方支援的同步方式，請參考 [Obsidian 官方同步說明](https://obsidian.md/help/sync-notes)。
+
+---
+
 ## 💡 新機安裝小提醒
 
 1. **怎麼裝最省事？** 在 AntiGravity 開新對話把 Repo 網址貼給它，請它 **「先讀裡面的 `README.md` / `AGENTS.md` / `SKILL.md`，檢查環境後再帶我一步步安裝」** 即可。
 2. **基礎環境工具先備齊**：新電腦建議先裝好 **Git**、**GitHub CLI (`gh`)**、**Node.js** 與 **`uv`（搭配 Python 3.12）**。
 3. **Antigravity 起手設定**：桌面版模式建議選 **`Software Engineering`**、權限依習慣設 `Auto`、開啟內建瀏覽器（`Built-in Browser`）方便跑 OAuth 授權；同時切記**不要把任何 API Key、Token、Cookie 或學生個資放進公開 GitHub Repo**。
+
