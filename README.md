@@ -88,6 +88,14 @@ flowchart TD
 
 實作中已測通電腦上傳及 iPhone 開啟筆記；完整檔案與附件仍需逐項驗證。Google Drive 不是 Obsidian 在 iOS 上官方支援的同步方式，請參考 [Obsidian 官方同步說明](https://obsidian.md/help/sync-notes)。
 
+### 筆記與附件位置
+
+在「設定 → 檔案與連結」中，新建筆記可先設為儲存庫根目錄，之後再分類。若想集中附件，先建立 `附件` 資料夾，再將「新附件的預設位置」設為指定資料夾，路徑填 `附件`；這不會自動搬移既有附件。內部連結格式可保留最短形式；「始終更新內部連結」可依是否希望重新命名或移動時自動更新來選擇。
+
+### 定期搜尋影片
+
+NotebookLM 的來源清冊不會自動掃描 [三師爸頻道](https://www.youtube.com/@sensebar/videos)。可在支援排程的 Agent 設定每週搜尋 AI 相關新影片，依影片網址比對清冊及既有 Obsidian 筆記，回報未收錄影片的標題、日期及連結。電腦本機排程需要電腦和排程工具可運作。單純搜尋不會自動匯入筆記本；需要增量匯入時，應另外設定、去重並驗證結果。
+
 ---
 
 ## 💡 新機安裝小提醒
@@ -95,4 +103,5 @@ flowchart TD
 1. **怎麼裝最省事？** 在 AntiGravity 開新對話把 Repo 網址貼給它，請它 **「先讀裡面的 `README.md` / `AGENTS.md` / `SKILL.md`，檢查環境後再帶我一步步安裝」** 即可。
 2. **基礎環境工具先備齊**：新電腦建議先裝好 **Git**、**GitHub CLI (`gh`)**、**Node.js** 與 **`uv`（搭配 Python 3.12）**。
 3. **Antigravity 起手設定**：桌面版模式建議選 **`Software Engineering`**、權限依習慣設 `Auto`、開啟內建瀏覽器（`Built-in Browser`）方便跑 OAuth 授權；同時切記**不要把任何 API Key、Token、Cookie 或學生個資放進公開 GitHub Repo**。
+
 
