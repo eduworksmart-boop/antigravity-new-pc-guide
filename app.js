@@ -69,6 +69,17 @@ const PACKS = [
     prompt: "請讀取 https://github.com/mathruffian-dot/ai-agent-ep03 裡的 AGENT_SETUP_教學檔案處理工具包.md，只安裝裡面的核心工具，選用工具先不要裝。"
   },
   {
+    id: "antigravity-tw-with-quota",
+    layer: "1",
+    priority: "rec",
+    priorityLabel: "推薦",
+    name: "Antigravity 台灣繁體中文化 ＋ 額度／上下文儀表（一鍵整合）",
+    repo: "web500tw-boop/antigravity-tw-with-Quota",
+    url: "https://github.com/web500tw-boop/antigravity-tw-with-Quota",
+    desc: "Windows 專用一鍵整合包：同時完成 Antigravity 全介面台灣繁體中文化與額度／上下文 Token 用量儀表板，已處理 DOM 隔離與停用衝突簡中模組，並將儀表面板切為繁體中文；支援隔離乾跑預檢與一鍵還原官方原版（需 Node.js >= 22.12.0）。",
+    prompt: "請幫我處理 https://github.com/web500tw-boop/antigravity-tw-with-Quota，依照裡面的 AI_INSTALL_GUIDE.md，幫我把 Antigravity 介面改成台灣繁體中文，同時保留右上角儀表功能並將儀表面板也設為繁體中文。請自動檢查並補齊 Node.js (>= 22.12.0) 環境，無法使用 Git 時改用 GitHub ZIP。先做隔離乾跑預檢與備份原檔，完成後告訴我結果與下一步。"
+  },
+  {
     id: "hex-zh-hant",
     layer: "2",
     priority: "must",
