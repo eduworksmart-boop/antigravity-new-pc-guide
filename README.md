@@ -93,6 +93,8 @@ flowchart TD
 
 在「設定 → 檔案與連結」中，新建筆記可先設為儲存庫根目錄，之後再分類。若想集中附件，先建立 `附件` 資料夾，再將「新附件的預設位置」設為指定資料夾，路徑填 `附件`；這不會自動搬移既有附件。內部連結格式可保留最短形式；「始終更新內部連結」可依是否希望重新命名或移動時自動更新來選擇。
 
+- **Web Clipper 範本與標籤一致**：官方預設資料夾為 `Clippings`、預設標籤為 `clippings`；若採用單數 `Clipping/` 資料夾，建議在瀏覽器 Web Clipper「設定 → Templates → Default」將 Note location 設為 `Clipping`，並將 Properties 的 `tags` 改為 `clipping`，避免全庫標籤單複數混用。
+
 ### LLM Wiki 與極簡資料夾架構
 
 - **根目錄極簡結構**：只保留 `Clipping/`（Raw 只讀來源）、`知識庫/`（Wiki 編譯區）、`創作庫/`（Output 原創產出）、`附件/`、`專案/`（已結案移入 `專案/_已歸檔/`），以及全域入口檔（`AGENTS.md`、`筆記整理工作台.md`、技能總覽 MOC）。
