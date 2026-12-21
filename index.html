@@ -118,6 +118,33 @@
       <p class="section-desc">實作經驗：已測試電腦建立筆記、Google Drive 上傳及 iPhone 開啟筆記；完整檔案與附件仍需依自己的裝置逐項驗證。<a href="https://obsidian.md/help/sync-notes" target="_blank" rel="noopener noreferrer">Obsidian 官方同步說明</a></p>
     </section>
 
+    <section class="section-block" id="llm-wiki-architecture" aria-labelledby="llm-wiki-heading">
+      <div class="section-header"><div>
+        <h2 class="section-title" id="llm-wiki-heading">Obsidian：LLM Wiki 與極簡資料夾架構</h2>
+        <p class="section-desc">根目錄只留主幹資料夾與全域入口，專案集中收納，改以工作台視圖與索引找筆記。</p>
+      </div></div>
+      <div class="tips-grid">
+        <article class="tip-card"><h3>1｜根目錄極簡結構</h3>
+          <p>根目錄只保留 5 個工作資料夾：<code>Clipping/</code>（外部剪藏與逐字稿，只讀不動）、<code>知識庫/</code>（AI 編譯與維護的常青知識）、<code>創作庫/</code>（個人原創產出）、<code>附件/</code>（圖片與 PDF 資源）、<code>專案/</code>（集中收納各類專案）。</p>
+          <p>進行中與長期事務放在 <code>專案/</code> 第一層，已結案或歷史專案移入 <code>專案/_已歸檔/</code>，讓左側檔案樹保持俐落。</p>
+          <p>根目錄只留全域入口檔：<code>AGENTS.md</code>（LLM Wiki 運作規範）、<code>筆記整理工作台.md</code> 與技能總覽 MOC。</p>
+        </article>
+        <article class="tip-card"><h3>2｜LLM Wiki 三大標準操作</h3>
+          <p><strong>Ingest（編纂）：</strong>從 <code>Clipping/</code> 擷取重點與可定位段落，增量更新至 <code>知識庫/</code>，補齊 YAML 屬性（<code>title</code>、<code>type</code>、<code>tags</code>、<code>status</code>、<code>created</code>、<code>updated</code>）與 <code>[[雙向連結]]</code>，並同步更新全庫索引與異動日誌。</p>
+          <p><strong>Query（問答）：</strong>先讀總索引（<code>LLM_Wiki_索引.md</code> 與 MOC）再深入主題頁，回答須標註來源連結，並區分「來源所述」、「跨來源推論」與「尚待查證」。</p>
+          <p><strong>Lint（健檢）：</strong>定期檢查失效連結、孤立頁面、未編纂來源與同名檔案歧義；遇到如 <code>專案工作流程.md</code> 的同名檔，一律使用含資料夾的完整路徑。</p>
+        </article>
+        <article class="tip-card"><h3>3｜筆記整理工作台（Base 視圖）</h3>
+          <p>在 <code>筆記整理工作台.md</code> 內建 Obsidian <code>base</code> 動態表格，依資料夾與檔名即時切換檢視：收件箱（剪藏）、卡片盒（知識庫）、創作庫、專案駕駛艙、每日紀錄與根目錄待歸類筆記。</p>
+          <p>日常找專案與追蹤進度直接看工作台與總索引即可，不必把所有專案都攤在根目錄。</p>
+        </article>
+        <article class="tip-card"><h3>4｜搬移專案與防斷鏈規則</h3>
+          <p>將專案移入 <code>專案/</code> 或 <code>專案/_已歸檔/</code> 時，先盤點庫內 <code>[[...]]</code> 連結與外部程式工作區的 <code>AGENTS.md</code>、<code>handoff.md</code>。</p>
+          <p>搬移後須同步更新庫內連結（包含專案內部的每日紀錄連結）以及外部工作區指向的 Obsidian 駕駛艙路徑，最後全庫掃描確認舊路徑殘留連結為零。</p>
+        </article>
+      </div>
+    </section>
+
     <section class="section-block" id="weekly-videos" aria-labelledby="weekly-videos-heading">
       <div class="section-header"><div>
         <h2 class="section-title" id="weekly-videos-heading">定期搜尋三師爸 AI 新影片</h2>
