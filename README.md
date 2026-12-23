@@ -41,7 +41,7 @@
 
 | 優先度 | 名稱 | 用途說明 | GitHub 連結 |
 | :---: | :--- | :--- | :--- |
-| ⭐⭐ 推薦 | **三師爸 × 令狐 AI Agent 影片每週自動轉 MD** | 已建立定期任務：每週一上午 7:00 自動抓三師爸 Sense Bar 與令狐 AI 複利實驗室過去 7 天的 AI Agent 知識影片，轉繁體 MD 存入 Obsidian 的 Clipping 並更新索引（詳細流程見第五節）。 | [mathruffian-dot/sensebar-agent-knowledge-vault-builder](https://github.com/mathruffian-dot/sensebar-agent-knowledge-vault-builder) |
+| ⭐⭐ 推薦 | **三師爸 × 令狐 AI Agent 影片每週自動轉 MD** | 已建立定期任務：每週一上午 7:00 自動抓三師爸 Sense Bar 與令狐 AI 複利實驗室過去 7 天的 AI Agent 知識影片，轉繁體 MD 存入 Obsidian 的 Clippings 並更新索引（詳細流程見第五節）。 | [mathruffian-dot/sensebar-agent-knowledge-vault-builder](https://github.com/mathruffian-dot/sensebar-agent-knowledge-vault-builder) |
 | ⭐⭐ 推薦 | **教師研習綜合包（含語音容錯規則）** | 內含 `voice-input-normalization`（語音輸入錯字與音譯容錯規則）、`slide-setup`、`video-workflow` 等可搬移的 `.agents/skills/` 技能與最小專案規則範本。 | [mathruffian-dot/chatgpt-app-ai-agent-workshop-kit-antigravity2](https://github.com/mathruffian-dot/chatgpt-app-ai-agent-workshop-kit-antigravity2) |
 | ⭐ 選裝 | **Gemini Gem 升級 Skill 工具包** | 把原本存在 Google Drive / Gemini 裡的舊有 Gem 自動盤點並升級成可攜帶的 Agent Skill（`SKILL.md`）。 | [mathruffian-dot/gem-to-skill-kit](https://github.com/mathruffian-dot/gem-to-skill-kit) |
 | ⭐ 選裝 | **GAS 與 Google Classroom 自動化套件** | 透過 `clasp` 讓 Agent 直接讀寫與部署 Google Apps Script（不用再手動複製貼上），或代理 Google Classroom 派發／批改作業。 | [mathruffian-dot/clasp-gas-skill](https://github.com/mathruffian-dot/clasp-gas-skill)<br>[mathruffian-dot/classroom-agent-kit-antigravity2](https://github.com/mathruffian-dot/classroom-agent-kit-antigravity2) |
@@ -51,20 +51,20 @@
 
 ## 五、每週一自動抓「三師爸 × 令狐」AI Agent 影片轉 MD 作業流程
 
-定期任務已建立：**每週一上午 7:00（Asia/Taipei）**自動檢查「三師爸 Sense Bar」與「令狐 AI 複利實驗室」過去 7 天新上傳的 AI Agent 知識影片，轉成 Markdown 存入 Obsidian 的 Clipping，不必再手動搜尋與匯入。
+定期任務已建立：**每週一上午 7:00（Asia/Taipei）**自動檢查「三師爸 Sense Bar」與「令狐 AI 複利實驗室」過去 7 天新上傳的 AI Agent 知識影片，轉成 Markdown 存入 Obsidian 的 Clippings，不必再手動搜尋與匯入。
 
 ```mermaid
 flowchart TD
     A["1. 每週一 07:00 掃描兩頻道<br/>過去 7 天新片"] --> B["2. AI Agent 主題篩選<br/>無關影片略過並列理由"]
     B --> C["3. 取字幕或 faster-whisper 辨識<br/>轉繁體 MD"]
-    C --> D["4. 存入 2ndbrain/Clipping<br/>同名覆蓋、更新索引"]
+    C --> D["4. 存入 2ndbrain/Clippings<br/>同名覆蓋、更新索引"]
     D --> E["5. 回報新增與略過清單<br/>沒新影片也回報"]
 ```
 
 1. **掃描範圍**：三師爸 Sense Bar 與令狐 AI 複利實驗室過去 7 天上傳的影片（含直播）；已處理過的影片自動略過、不重做。
 2. **主題篩選**：只收 AI Agent 知識相關——Agent、Codex、Claude Code、Antigravity、OpenCode、Skills、MCP、Obsidian 知識庫、Markdown 工單、自動化工作流、AI 教學應用工具；純生圖模型對決等無關影片略過，並在回報中列出理由。
 3. **轉檔方式**：用 `yt-dlp` 取得新片，有字幕優先取字幕，沒有字幕就下載音檔用 `faster-whisper` 語音辨識；逐字稿轉繁體中文，產出含 frontmatter、重點摘要與時間戳逐字稿（可點選跳回影片對應秒數）的 Obsidian Clippings MD，檔名為 `YYYY-MM-DD 頻道簡稱 影片標題 (影片ID).md`（例：`2026-12-22 令狐 GitHub 到底有多強？這才是 AI 時代的正確打開方式！ (abvwGWXtSu4).md`），檔名要看得出標題內容；標題中的檔名不允許字元換成全形。
-4. **存放位置**：存入 Google Drive `2ndbrain/Clipping`，同名檔案覆蓋更新、不重複建檔，並同步更新索引頁。在 Obsidian 開啟 `2ndbrain` 筆記庫的 `Clipping` 資料夾即可閱讀。
+4. **存放位置**：存入 Google Drive `2ndbrain/Clippings`，同名檔案覆蓋更新、不重複建檔，並同步更新索引頁。在 Obsidian 開啟 `2ndbrain` 筆記庫的 `Clippings` 資料夾即可閱讀。
 5. **回報**：每週執行完在聊天室回報新增與略過的影片；沒有符合的新影片也會回報一聲，不會默默跳過。
 
 ---
@@ -85,13 +85,13 @@ flowchart TD
 
 在「設定 → 檔案與連結」中，新建筆記可先設為儲存庫根目錄，之後再分類。若想集中附件，先建立 `附件` 資料夾，再將「新附件的預設位置」設為指定資料夾，路徑填 `附件`；這不會自動搬移既有附件。內部連結格式可保留最短形式；「始終更新內部連結」可依是否希望重新命名或移動時自動更新來選擇。
 
-- **Web Clipper 範本與標籤一致**：官方預設資料夾為 `Clippings`、預設標籤為 `clippings`；若採用單數 `Clipping/` 資料夾，建議在瀏覽器 Web Clipper「設定 → Templates → Default」將 Note location 設為 `Clipping`，並將 Properties 的 `tags` 改為 `clipping`，避免全庫標籤單複數混用。
+- **Web Clipper 範本與標籤一致**：官方預設資料夾為 `Clippings`、預設標籤為 `clippings`；資料夾直接用預設的 `Clippings`、標籤用預設的 `clippings`，不必改擴充設定，剪藏進來就落在正確位置。
 
 ### LLM Wiki 與極簡資料夾架構
 
-- **根目錄極簡結構**：只保留 `Clipping/`（Raw 只讀來源）、`知識庫/`（Wiki 編譯區）、`創作庫/`（Output 原創產出）、`附件/`、`專案/`（已結案移入 `專案/_已歸檔/`），以及全域入口檔（`AGENTS.md`、`筆記整理工作台.md`、技能總覽 MOC）。
+- **根目錄極簡結構**：只保留 `Clippings/`（Raw 只讀來源）、`知識庫/`（Wiki 編譯區）、`創作庫/`（Output 原創產出）、`附件/`、`專案/`（已結案移入 `專案/_已歸檔/`），以及全域入口檔（`AGENTS.md`、`筆記整理工作台.md`、技能總覽 MOC）。
 - **LLM Wiki 三大操作（`AGENTS.md` + `LLM_Wiki_索引.md`）**：
-  - **Ingest（編纂）**：自 `Clipping/` 擷取重點與時間戳增量更新 `知識庫/`，補齊 YAML Frontmatter 與 `[[雙向連結]]`，並更新全庫索引與維護日誌。
+  - **Ingest（編纂）**：自 `Clippings/` 擷取重點與時間戳增量更新 `知識庫/`，補齊 YAML Frontmatter 與 `[[雙向連結]]`，並更新全庫索引與維護日誌。
   - **Query（問答）**：先讀總索引再查主題頁，標註來源連結並區分「來源所述」、「跨來源推論」與「尚待查證」。
   - **Lint（健檢）**：定期掃描斷鏈、孤立頁、未編纂來源與同名檔歧義；同名檔（如 `專案工作流程.md`）一律用完整庫內路徑連結。
 - **筆記整理工作台（Obsidian Base）**：透過 `筆記整理工作台.md` 的動態表格切換「收件箱、卡片盒、創作庫、專案駕駛艙、每日紀錄、根目錄筆記」，不再依賴深層資料夾樹。
@@ -99,7 +99,7 @@ flowchart TD
 
 ### 每週一自動抓影片轉 MD
 
-定期任務已建立：每週一上午 7:00（Asia/Taipei）自動檢查 [三師爸 Sense Bar](https://www.youtube.com/@sensebar/videos) 與令狐 AI 複利實驗室過去 7 天的 AI Agent 知識影片，有字幕取字幕、無字幕用 `faster-whisper` 辨識，轉繁體 MD 存入 Google Drive `2ndbrain/Clipping` 並更新索引，執行完回報新增與略過清單（流程見第五節）。
+定期任務已建立：每週一上午 7:00（Asia/Taipei）自動檢查 [三師爸 Sense Bar](https://www.youtube.com/@sensebar/videos) 與令狐 AI 複利實驗室過去 7 天的 AI Agent 知識影片，有字幕取字幕、無字幕用 `faster-whisper` 辨識，轉繁體 MD 存入 Google Drive `2ndbrain/Clippings` 並更新索引，執行完回報新增與略過清單（流程見第五節）。
 
 ---
 
