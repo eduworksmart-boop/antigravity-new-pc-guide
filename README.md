@@ -63,7 +63,7 @@ flowchart TD
 
 1. **掃描範圍**：三師爸 Sense Bar 與令狐 AI 複利實驗室過去 7 天上傳的影片（含直播）；已處理過的影片自動略過、不重做。
 2. **主題篩選**：只收 AI Agent 知識相關——Agent、Codex、Claude Code、Antigravity、OpenCode、Skills、MCP、Obsidian 知識庫、Markdown 工單、自動化工作流、AI 教學應用工具；純生圖模型對決等無關影片略過，並在回報中列出理由。
-3. **轉檔方式**：用 `yt-dlp` 取得新片，有字幕優先取字幕，沒有字幕就下載音檔用 `faster-whisper` 語音辨識；逐字稿轉繁體中文，產出含 frontmatter、重點摘要與時間戳逐字稿（可點選跳回影片對應秒數）的 Obsidian Clippings MD，檔名為 `YYYY-MM-DD 頻道簡稱 影片ID.md`。
+3. **轉檔方式**：用 `yt-dlp` 取得新片，有字幕優先取字幕，沒有字幕就下載音檔用 `faster-whisper` 語音辨識；逐字稿轉繁體中文，產出含 frontmatter、重點摘要與時間戳逐字稿（可點選跳回影片對應秒數）的 Obsidian Clippings MD，檔名為 `YYYY-MM-DD 頻道簡稱 影片標題 (影片ID).md`（例：`2026-12-22 令狐 GitHub 到底有多強？這才是 AI 時代的正確打開方式！ (abvwGWXtSu4).md`），檔名要看得出標題內容；標題中的檔名不允許字元換成全形。
 4. **存放位置**：存入 Google Drive `2ndbrain/Clipping`，同名檔案覆蓋更新、不重複建檔，並同步更新索引頁。在 Obsidian 開啟 `2ndbrain` 筆記庫的 `Clipping` 資料夾即可閱讀。
 5. **回報**：每週執行完在聊天室回報新增與略過的影片；沒有符合的新影片也會回報一聲，不會默默跳過。
 
