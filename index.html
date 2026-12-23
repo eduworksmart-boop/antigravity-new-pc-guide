@@ -148,16 +148,16 @@
 
     <section class="section-block" id="weekly-videos" aria-labelledby="weekly-videos-heading">
       <div class="section-header"><div>
-        <h2 class="section-title" id="weekly-videos-heading">定期搜尋三師爸 AI 新影片</h2>
-        <p class="section-desc">來源清冊記錄已收錄的內容，不會自行掃描頻道；可依需要設定定期檢查。</p>
+        <h2 class="section-title" id="weekly-videos-heading">每週一自動抓影片轉 MD 存入 Clipping</h2>
+        <p class="section-desc">已建立定期任務：每週一上午 7:00（Asia/Taipei）自動檢查三師爸 Sense Bar 與令狐 AI 複利實驗室過去 7 天的 AI Agent 知識影片，轉成 Markdown 存入 Obsidian 的 Clipping，不必再手動搜尋與匯入。</p>
       </div></div>
       <div class="tips-grid">
-        <article class="tip-card"><h3>每週搜尋與去重</h3>
-          <p>在支援排程的 Agent 指定每週一次，搜尋 <a href="https://www.youtube.com/@sensebar/videos" target="_blank" rel="noopener noreferrer">三師爸 Sense Bar 頻道</a>的 AI、Codex、Antigravity 等相關影片，並依影片網址比對 NotebookLM 來源清冊與 Obsidian 既有筆記。</p>
-          <p>回報未收錄影片的標題、日期及連結；搜尋失敗時說明原因。安排本機執行時，確認電腦及排程工具可在指定時間運作。</p>
+        <article class="tip-card"><h3>抓哪些影片</h3>
+          <p>兩個頻道：<a href="https://www.youtube.com/@sensebar/videos" target="_blank" rel="noopener noreferrer">三師爸 Sense Bar</a> 與令狐 AI 複利實驗室。只收 AI Agent 知識相關影片——Agent、Codex、Claude Code、Antigravity、OpenCode、Skills、MCP、Obsidian 知識庫、Markdown 工單、自動化工作流與 AI 教學應用工具；純生圖模型對決等無關影片會略過，並在回報中列出略過理由。</p>
         </article>
-        <article class="tip-card"><h3>搜尋與匯入分開驗證</h3>
-          <p>單純的定期搜尋只提供清單，不會自動把影片加入 NotebookLM 或 Obsidian。要建立增量匯入，須另外設定來源讀取、重複檢查與筆記寫入，並驗證登入狀態及執行結果。</p>
+        <article class="tip-card"><h3>怎麼轉、存到哪裡</h3>
+          <p>用 <code>yt-dlp</code> 取得新片：有字幕優先取字幕，沒有字幕就下載音檔用 <code>faster-whisper</code> 語音辨識，再轉繁體中文，產出含 frontmatter、重點摘要與時間戳逐字稿（可點選跳回影片對應秒數）的 Obsidian Clippings MD，存入 Google Drive <code>2ndbrain/Clipping</code>，同名檔案覆蓋更新、不重複建檔，並同步更新索引頁。</p>
+          <p>在 Obsidian 開啟 <code>2ndbrain</code> 筆記庫，打開 <code>Clipping</code> 資料夾即可閱讀新筆記；每週執行完會在聊天室回報新增與略過的影片，沒有新影片也會回報一聲。</p>
         </article>
       </div>
     </section>
@@ -274,9 +274,9 @@
     <section class="workflow-section" id="youtube-vault-workflow" aria-labelledby="yt-workflow-heading">
       <div class="section-header">
         <div>
-          <h2 class="section-title" id="yt-workflow-heading">五、建立「三師爸 AI Agent 教學影片」YouTube 知識庫作業流程</h2>
+          <h2 class="section-title" id="yt-workflow-heading">五、每週一自動抓「三師爸 × 令狐」AI Agent 影片轉 MD 作業流程</h2>
           <p class="section-desc">
-            基於 <a href="https://github.com/mathruffian-dot/sensebar-agent-knowledge-vault-builder" target="_blank" rel="noopener noreferrer">mathruffian-dot/sensebar-agent-knowledge-vault-builder</a> 與 NotebookLM 增量同步機制
+            定期任務已建立：每週一上午 7:00（Asia/Taipei）自動執行，檢查過去 7 天新影片、轉 MD、存入 Obsidian Clipping 並回報
           </p>
         </div>
         <button id="copy-vault-prompt-btn" class="btn btn-copy" type="button" style="flex: 0 0 auto;">
@@ -287,40 +287,40 @@
       <div class="workflow-steps">
         <article class="step-card">
           <span class="step-badge">STEP 01</span>
-          <h3 class="step-title">複製倉庫與安裝字幕抓取工具</h3>
-          <p class="step-text">在新電腦建立環境並安裝 <code>yt-dlp</code>，或直接將倉庫交給 AntiGravity 讀 <code>README.md</code> 執行。</p>
-          <pre class="code-block"><code>git clone https://github.com/mathruffian-dot/sensebar-agent-knowledge-vault-builder.git
-cd sensebar-agent-knowledge-vault-builder
-pip install yt-dlp</code></pre>
+          <h3 class="step-title">每週一 07:00 自動掃描兩頻道新片</h3>
+          <p class="step-text">排程自動用 <code>yt-dlp</code> 列出三師爸 Sense Bar 與令狐 AI 複利實驗室過去 7 天上傳的影片（含直播），已處理過的影片自動略過、不重做。</p>
+          <pre class="code-block"><code># 每週一 07:00（Asia/Taipei）自動執行
+# 頻道：三師爸 Sense Bar、令狐 AI 複利實驗室
+# 範圍：過去 7 天新上傳影片</code></pre>
         </article>
 
         <article class="step-card">
           <span class="step-badge">STEP 02</span>
-          <h3 class="step-title">掃描頻道並依關鍵字篩選影片</h3>
-          <p class="step-text">抓取 <code>@sensebar</code> 頻道清單並篩選 <code>claude / codex / antigravity / opencode / agent</code> 影片。</p>
-          <pre class="code-block"><code>python extract_videos.py
-# 輸出 sensebar_ai_urls.txt 與影片目錄</code></pre>
+          <h3 class="step-title">依 AI Agent 主題篩選</h3>
+          <p class="step-text">只收 AI Agent 知識相關：<code>agent / codex / claude code / antigravity / opencode / skills / mcp / obsidian / markdown 工單 / 自動化工作流</code>；純生圖對決等無關影片略過並列理由。</p>
+          ''<pre class="code-block"><code># 篩選後產出本週待處理清單
+# 略過的影片會在回報中列出標題與理由</code></pre>
         </article>
 
         <article class="step-card">
           <span class="step-badge">STEP 03</span>
-          <h3 class="step-title">批次下載字幕與 VTT 清洗去重</h3>
-          <p class="step-text">移除時間軸、HTML 標籤與自動字幕捲動重複行，產出附原始影片連結的乾淨 Markdown。</p>
-          <pre class="code-block"><code>python download_all_subs.py
-# 清洗後輸出至字幕資料夾</code></pre>
+          <h3 class="step-title">取字幕或語音辨識，轉繁體 MD</h3>
+          <p class="step-text">有字幕優先取字幕；沒有字幕就下載音檔用 <code>faster-whisper</code> 辨識。逐字稿轉繁體中文，產出含 frontmatter、重點摘要與時間戳逐字稿的 Obsidian Clippings MD，時間戳可點選跳回影片。</p>
+          ''<pre class="code-block"><code># 檔名：YYYY-MM-DD 頻道簡稱 影片ID.md
+# 內容：frontmatter＋重點摘要＋時間戳逐字稿</code></pre>
         </article>
 
         <article class="step-card">
           <span class="step-badge">STEP 04</span>
-          <h3 class="step-title">歸檔三層式 Vault 與定期重組</h3>
-          <p class="step-text">將乾淨逐字稿放入 <code>Clipping/</code>，排程讓 Agent 摘要萃取到 <code>知識庫/</code>、更新 MOC 與 <code>Sync_NotebookLM_來源同步清冊.md</code> 增量比對。</p>
+          <h3 class="step-title">存入 Clipping、更新索引並回報</h3>
+          <p class="step-text">MD 存入 Google Drive <code>2ndbrain/Clipping</code>（同名覆蓋、不重複），同步更新索引頁；在 Obsidian 開啟 <code>Clipping</code> 資料夾即可閱讀。執行完在聊天室回報新增與略過清單，沒有新影片也會回報。</p>
         </article>
       </div>
 
       <div class="vault-grid" aria-label="三層式知識庫結構">
         <div class="vault-box">
           <h3>Clipping/</h3>
-          <p>外部來源層：放置洗好的 YouTube 逐字稿 `.md`，保持<strong>唯讀不修改</strong>。</p>
+          <p>外部來源層：每週一自動存入三師爸與令狐的 AI Agent 影片逐字稿 `.md`，保持<strong>唯讀不修改</strong>。</p>
         </div>
         <div class="vault-box">
           <h3>創作庫/</h3>

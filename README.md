@@ -41,7 +41,7 @@
 
 | 優先度 | 名稱 | 用途說明 | GitHub 連結 |
 | :---: | :--- | :--- | :--- |
-| ⭐⭐ 推薦 | **三師爸頻道 YouTube 知識庫建置流** | 用 `yt-dlp` 擷取 `@sensebar` AI 影片字幕、清洗去重成 Markdown，並建立三層式 Obsidian 第二大腦資料庫（詳細流程見第五節）。 | [mathruffian-dot/sensebar-agent-knowledge-vault-builder](https://github.com/mathruffian-dot/sensebar-agent-knowledge-vault-builder) |
+| ⭐⭐ 推薦 | **三師爸 × 令狐 AI Agent 影片每週自動轉 MD** | 已建立定期任務：每週一上午 7:00 自動抓三師爸 Sense Bar 與令狐 AI 複利實驗室過去 7 天的 AI Agent 知識影片，轉繁體 MD 存入 Obsidian 的 Clipping 並更新索引（詳細流程見第五節）。 | [mathruffian-dot/sensebar-agent-knowledge-vault-builder](https://github.com/mathruffian-dot/sensebar-agent-knowledge-vault-builder) |
 | ⭐⭐ 推薦 | **教師研習綜合包（含語音容錯規則）** | 內含 `voice-input-normalization`（語音輸入錯字與音譯容錯規則）、`slide-setup`、`video-workflow` 等可搬移的 `.agents/skills/` 技能與最小專案規則範本。 | [mathruffian-dot/chatgpt-app-ai-agent-workshop-kit-antigravity2](https://github.com/mathruffian-dot/chatgpt-app-ai-agent-workshop-kit-antigravity2) |
 | ⭐ 選裝 | **Gemini Gem 升級 Skill 工具包** | 把原本存在 Google Drive / Gemini 裡的舊有 Gem 自動盤點並升級成可攜帶的 Agent Skill（`SKILL.md`）。 | [mathruffian-dot/gem-to-skill-kit](https://github.com/mathruffian-dot/gem-to-skill-kit) |
 | ⭐ 選裝 | **GAS 與 Google Classroom 自動化套件** | 透過 `clasp` 讓 Agent 直接讀寫與部署 Google Apps Script（不用再手動複製貼上），或代理 Google Classroom 派發／批改作業。 | [mathruffian-dot/clasp-gas-skill](https://github.com/mathruffian-dot/clasp-gas-skill)<br>[mathruffian-dot/classroom-agent-kit-antigravity2](https://github.com/mathruffian-dot/classroom-agent-kit-antigravity2) |
@@ -49,31 +49,23 @@
 
 ---
 
-## 五、建立「三師爸 AI Agent 教學影片」YouTube 知識庫作業流程
+## 五、每週一自動抓「三師爸 × 令狐」AI Agent 影片轉 MD 作業流程
 
-依據 [`sensebar-agent-knowledge-vault-builder`](https://github.com/mathruffian-dot/sensebar-agent-knowledge-vault-builder) 與知識庫架構，完整建置與維護流程分為 **5 個步驟**：
+定期任務已建立：**每週一上午 7:00（Asia/Taipei）**自動檢查「三師爸 Sense Bar」與「令狐 AI 複利實驗室」過去 7 天新上傳的 AI Agent 知識影片，轉成 Markdown 存入 Obsidian 的 Clipping，不必再手動搜尋與匯入。
 
 ```mermaid
 flowchart TD
-    A["1. 掃描頻道與篩選網址<br/>extract_videos.py"] --> B["2. 下載字幕與 VTT 清洗去重<br/>download_all_subs.py"]
-    B --> C["3. 歸檔至三層式 Vault<br/>Clipping / 創作庫 / 知識庫"]
-    C --> D["4. 週期性知識萃取與重組<br/>更新 MOC 與雙向連結"]
-    D --> E["5. 接軌 NotebookLM 增量同步<br/>比對 Sync 清冊避免重複抓取"]
+    A["1. 每週一 07:00 掃描兩頻道<br/>過去 7 天新片"] --> B["2. AI Agent 主題篩選<br/>無關影片略過並列理由"]
+    B --> C["3. 取字幕或 faster-whisper 辨識<br/>轉繁體 MD"]
+    C --> D["4. 存入 2ndbrain/Clipping<br/>同名覆蓋、更新索引"]
+    D --> E["5. 回報新增與略過清單<br/>沒新影片也回報"]
 ```
 
-1. **複製倉庫並準備抓取環境**：
-   ```bash
-   git clone https://github.com/mathruffian-dot/sensebar-agent-knowledge-vault-builder.git
-   cd sensebar-agent-knowledge-vault-builder
-   pip install yt-dlp
-   ```
-2. **篩選頻道影片並匯出清單**：執行 `extract_videos.py`，依關鍵字篩選 `@sensebar` 頻道 AI Agent 影片，產出 `sensebar_ai_urls.txt` 與 `sensebar_ai_videos.md`。
-3. **批次下載字幕並清洗成乾淨逐字稿**：執行 `download_all_subs.py`，移除時間軸、HTML 標籤與 YouTube 自動字幕重複捲動行，輸出乾淨的 `.md` 逐字稿。
-4. **建立三層式知識庫資料夾**：
-   - `Clipping/`：存放外部影片逐字稿（**唯讀不修改**）。
-   - `創作庫/`：存放自己的教材、講稿與腳本（**唯讀不修改**）。
-   - `知識庫/`：由 Agent 維護的結構化知識、總索引 `00_...MOC.md` 與異動日誌 `Log_知識庫重組異動日誌.md`。
-5. **建立「定期重組＋NotebookLM 增量同步」機制**：定期掃描 `Clipping/` 新檔案更新至 `知識庫/`；若搭配 NotebookLM MCP，建議維護 `Sync_NotebookLM_來源同步清冊.md` 比對 `source_id` 差集做增量同步。
+1. **掃描範圍**：三師爸 Sense Bar 與令狐 AI 複利實驗室過去 7 天上傳的影片（含直播）；已處理過的影片自動略過、不重做。
+2. **主題篩選**：只收 AI Agent 知識相關——Agent、Codex、Claude Code、Antigravity、OpenCode、Skills、MCP、Obsidian 知識庫、Markdown 工單、自動化工作流、AI 教學應用工具；純生圖模型對決等無關影片略過，並在回報中列出理由。
+3. **轉檔方式**：用 `yt-dlp` 取得新片，有字幕優先取字幕，沒有字幕就下載音檔用 `faster-whisper` 語音辨識；逐字稿轉繁體中文，產出含 frontmatter、重點摘要與時間戳逐字稿（可點選跳回影片對應秒數）的 Obsidian Clippings MD，檔名為 `YYYY-MM-DD 頻道簡稱 影片ID.md`。
+4. **存放位置**：存入 Google Drive `2ndbrain/Clipping`，同名檔案覆蓋更新、不重複建檔，並同步更新索引頁。在 Obsidian 開啟 `2ndbrain` 筆記庫的 `Clipping` 資料夾即可閱讀。
+5. **回報**：每週執行完在聊天室回報新增與略過的影片；沒有符合的新影片也會回報一聲，不會默默跳過。
 
 ---
 
@@ -105,9 +97,9 @@ flowchart TD
 - **筆記整理工作台（Obsidian Base）**：透過 `筆記整理工作台.md` 的動態表格切換「收件箱、卡片盒、創作庫、專案駕駛艙、每日紀錄、根目錄筆記」，不再依賴深層資料夾樹。
 - **搬移與防斷鏈**：搬移專案資料夾至 `專案/` 或 `專案/_已歸檔/` 時，須同步更新庫內 `[[...]]` 連結與外部工作區 `AGENTS.md` / `handoff.md` 的駕駛艙路徑，並驗證舊路徑殘留為零。
 
-### 定期搜尋影片
+### 每週一自動抓影片轉 MD
 
-NotebookLM 的來源清冊不會自動掃描 [三師爸頻道](https://www.youtube.com/@sensebar/videos)。可在支援排程的 Agent 設定每週搜尋 AI 相關新影片，依影片網址比對清冊及既有 Obsidian 筆記，回報未收錄影片的標題、日期及連結。電腦本機排程需要電腦和排程工具可運作。單純搜尋不會自動匯入筆記本；需要增量匯入時，應另外設定、去重並驗證結果。
+定期任務已建立：每週一上午 7:00（Asia/Taipei）自動檢查 [三師爸 Sense Bar](https://www.youtube.com/@sensebar/videos) 與令狐 AI 複利實驗室過去 7 天的 AI Agent 知識影片，有字幕取字幕、無字幕用 `faster-whisper` 辨識，轉繁體 MD 存入 Google Drive `2ndbrain/Clipping` 並更新索引，執行完回報新增與略過清單（流程見第五節）。
 
 ---
 

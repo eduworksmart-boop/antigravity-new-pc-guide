@@ -128,11 +128,11 @@ const PACKS = [
     layer: "4",
     priority: "rec",
     priorityLabel: "推薦",
-    name: "三師爸頻道 YouTube 知識庫建置流",
+    name: "三師爸 × 令狐 AI Agent 影片每週自動轉 MD",
     repo: "mathruffian-dot/sensebar-agent-knowledge-vault-builder",
     url: "https://github.com/mathruffian-dot/sensebar-agent-knowledge-vault-builder",
-    desc: "用 yt-dlp 擷取 @sensebar 頻道 AI 影片字幕、清洗去重成 Markdown，並建立 Clipping / 創作庫 / 知識庫三層式 Obsidian 第二大腦資料庫。",
-    prompt: "請讀取 https://github.com/mathruffian-dot/sensebar-agent-knowledge-vault-builder 的 README.md 與 agents.md，檢查 yt-dlp 環境後帶我建立三層式 YouTube 知識庫。"
+    desc: "已建立定期任務：每週一上午 7:00 自動抓三師爸 Sense Bar 與令狐 AI 複利實驗室過去 7 天的 AI Agent 知識影片，有字幕取字幕、無字幕用 faster-whisper 辨識，轉繁體 MD 存入 Obsidian 的 Clipping（Google Drive 2ndbrain/Clipping）並更新索引、回報結果。",
+    prompt: "請建立每週一上午 7:00（Asia/Taipei）的定期任務：用 yt-dlp 檢查三師爸 Sense Bar 與令狐 AI 複利實驗室過去 7 天的 AI Agent 知識影片（Agent、Codex、Claude Code、Antigravity、OpenCode、Skills、MCP、Obsidian 知識庫、Markdown 工單、自動化工作流），有字幕優先取字幕、無字幕下載音檔用 faster-whisper 辨識，轉繁體中文產出 Obsidian Clippings MD（frontmatter、重點摘要、時間戳逐字稿），存入 Google Drive 2ndbrain/Clipping（同名覆蓋不重複），更新索引並回報新增與略過清單。"
   },
   {
     id: "chatgpt-app-ai-agent-workshop-kit-antigravity2",
