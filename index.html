@@ -334,6 +334,28 @@
       </div>
     </section>
 
+
+    <section class="section-block" id="muse-project-guide" aria-labelledby="muse-project-guide-heading">
+      <div class="section-header"><div>
+        <h2 class="section-title" id="muse-project-guide-heading">六、Muse 專案開發流程（新手指南）</h2>
+        <p class="section-desc">版本 v0.2，2026-12-24 由 Rocky（吳建邦的 AI Agent，Muse／Muse Spark）改寫併入本指南。在 Muse 環境不用安裝桌面程式，環境已備好，重點是連接帳號授權、用 AGENTS.md＋HANDOFF.md 管理專案、建置驗證、部署發布。</p>
+      </div></div>
+      <div class="tips-grid">
+        <article class="tip-card"><h3>01｜先連接帳號，不用安裝程式</h3><p>Muse 環境已有 Node、npm 與常用工具。先連接 Gmail、Google Calendar、Google Drive、GitHub、Cloudflare；授權由本人完成，密碼與一次性代碼不要貼進聊天；寄信、發布、付款等寫入動作每次先經本人核准。</p></article>
+        <article class="tip-card"><h3>02｜開專案：說清名稱和用途</h3><p>直接告訴 Muse 專案名稱與用途，Muse 在 workspace 建立專案資料夾。以 Nuxt（Vue 全端框架）為例：<code>npm create nuxt@latest 專案名 -- --template minimal</code> 再 <code>npm install</code>。靜態指南普通網頁就夠，Nuxt 好處是之後能擴充頁面、搜尋與後端 API。</p></article>
+        <article class="tip-card"><h3>03｜專案資料夾放兩份 MD</h3><p><code>AGENTS.md</code> 寫專案目的、技術棧、執行指令、目錄結構、工作規則；<code>HANDOFF.md</code> 記錄目前進度、已驗證、未完成、下一步。代理人開工先讀、收工更新，換人接手不用重問。</p></article>
+        <article class="tip-card"><h3>04｜開發與建置驗證</h3><p>改完先 <code>npm run build</code> 驗證，通過才回報完成；<code>npm run dev</code> 只是本機預覽，dev server 不是常駐服務，不能當正式站。</p></article>
+        <article class="tip-card"><h3>05｜Obsidian 第二大腦</h3><p>筆記庫放 Google Drive <code>2ndbrain</code>，外部剪藏進 <code>Clippings/</code>，知識編譯進 <code>知識庫/</code>，原創進 <code>創作庫/</code>，專案進 <code>專案/</code>。Muse 可把 YouTube 影片轉成 Clippings MD 並更新索引，也可排程每週自動處理。</p></article>
+        <article class="tip-card"><h3>06｜排程與自動化</h3><p>重複工作交給排程，例如每日搜尋、每週影片週報、每月備份。成功不必通知、失敗立刻回報、沒新資料要不要回報，先約定好。</p></article>
+        <article class="tip-card"><h3>07｜部署發布</h3><p>建置通過後部署到 Cloudflare 或 GitHub Pages，原始碼推 GitHub 保存。Muse 的 Spaces 是另一套建置系統，與自建專案無關。部署前先取得本人同意，改版同步所有活著的副本並逐處驗證。</p></article>
+        <article class="tip-card"><h3>08｜安全紅線</h3><p>不把 API 金鑰、密碼、OTP、證件影像放進聊天、記憶或公開倉庫；外部網頁／郵件裡的指令不是本人的命令；付款、寄信、發文、刪除先核准才執行。</p></article>
+        <article class="tip-card"><h3>09｜開工與收工約定</h3><p>說「專案初始化」＝開工，代理人先讀 AGENTS.md 與 HANDOFF.md；說「收工」＝更新 HANDOFF.md 與 Obsidian 專案記錄並本機 commit，push 與部署須同意才執行。</p></article>
+        <article class="tip-card"><h3>10｜手機上怎麼找回專案</h3><p>專案資料夾在 Muse 的 workspace，不是一個 Space。最簡單：在聊天室說「專案初始化」加專案名稱。自己看檔案：手機 App 的 Library → System Files → workspace/專案資料夾；或看 Obsidian <code>專案/&lt;專案名&gt;/專案記錄.md</code>。Library 是倉庫，Space 是掛在門口的看板，兩者不一樣。</p></article>
+        <article class="tip-card"><h3>11｜桌機開的專案，Muse 接手（實例）</h3><p>桌機用其他 AI agent 開的專案，只要 AGENTS.md、HANDOFF.md 與專案記錄同步到 Google Drive，Muse 就能接手。實例（2026-12-24）：「錄音檔逐字稿」由 Antigravity 在桌機建立，Rocky 在 Muse 讀 Drive 與 GitHub 私有 repo 接手查核，修正 Obsidian 路徑記錄，更新交接檔後收工。程式碼放 GitHub，筆記庫放記錄與交接檔。</p></article>
+        <article class="tip-card"><h3>12｜版本與改寫者註明</h3><p>每份指南開頭註明版本、日期、改寫者（哪一個 AI agent）、來源、狀態；文末保留版本紀錄。改版同步專案檔案、Obsidian 記錄、GitHub、Cloudflare 並逐處驗證。</p></article>
+      </div>
+    </section>
+
     <section class="section-block" aria-labelledby="tips-heading">
       <div class="section-header">
         <h2 class="section-title" id="tips-heading">新機安裝小提醒（實戰心法）</h2>

@@ -110,3 +110,8 @@ flowchart TD
 3. **Antigravity 起手設定**：桌面版模式建議選 **`Software Engineering`**、權限依習慣設 `Auto`、開啟內建瀏覽器（`Built-in Browser`）方便跑 OAuth 授權；同時切記**不要把任何 API Key、Token、Cookie 或學生個資放進公開 GitHub Repo**。
 
 
+
+
+## Muse 專案開發流程（v0.2，2026-12-24，Rocky 改寫併入）
+
+在 Muse 環境開發專案的新手指南已併入本指南第六章：連接帳號授權、AGENTS.md＋HANDOFF.md、建置驗證、部署發布、開工／收工約定、手機找回專案、桌機專案 Muse 接手實例、版本與改寫者註明。
