@@ -1,5 +1,7 @@
 # AntiGravity 2 新機安裝懶人包與 YouTube 知識庫建置建議清單
 
+**指南版本 v1.0 · 2026-12-25 更新（Codex）**
+
 > 線上互動版清單（可勾選安裝進度、搜尋篩選、一鍵複製給 AI Agent 的提示詞）：  
 > **https://eduworksmart-boop.github.io/antigravity-new-pc-guide/**
 
@@ -15,7 +17,6 @@
 | ⭐⭐⭐ 必裝 | **跨裝置管理三技能（AntiGravity 2 版）** | 提供 `project-init`、`startup`、`shutdown` 三個技能，讓不同電腦與雲端 VM 之間能無縫接續專案進度與 Git 同步。 | [mathruffian-dot/cross-device-agent-skills-antigravity2](https://github.com/mathruffian-dot/cross-device-agent-skills-antigravity2) |
 | ⭐⭐ 推薦 | **AntiGravity 2 完整版懶人包（15 技能）** | 涵蓋 `00-env-setup`（環境快篩）、`02-essentials`、GitHub、Obsidian、第二大腦、Supabase、Firebase、本機 Ollama、Gemini API、Chezmoi 跨機同步等 15 個獨立技能，建議按需挑選。 | [mathruffian-dot/codex-lazy-packs-antigravity2](https://github.com/mathruffian-dot/codex-lazy-packs-antigravity2) |
 | ⭐⭐ 推薦 | **教師核心 Python 工具包（EP03）** | 內含 Windows 一鍵腳本與 `AGENT_SETUP_教學檔案處理工具包.md`，自動建 Python 3.12 `.venv` 並裝好 10 項處理 Word / PDF / Excel / 考卷的核心套件（刻意避開易卡住的編譯地雷）。 | [mathruffian-dot/ai-agent-ep03](https://github.com/mathruffian-dot/ai-agent-ep03) |
-| ⭐⭐ 推薦 | **Antigravity 台灣繁體中文化 ＋ 額度／上下文儀表（一鍵整合）** | Windows 專用一鍵整合包：同時完成 Antigravity 全介面台灣繁體中文化與額度／上下文 Token 用量儀表板，已處理 DOM 隔離與簡繁衝突並將儀表面板切為繁中，內建 `AI_INSTALL_GUIDE.md`、隔離乾跑預檢與一鍵還原原版（需 Node.js >= 22.12.0）。 | [web500tw-boop/antigravity-tw-with-Quota](https://github.com/web500tw-boop/antigravity-tw-with-Quota) |
 
 ---
 
@@ -115,3 +116,7 @@ flowchart TD
 ## Muse 專案開發流程（v0.2，2026-12-24，Rocky 改寫併入）
 
 在 Muse 環境開發專案的新手指南已併入本指南第六章：連接帳號授權、AGENTS.md＋HANDOFF.md、建置驗證、部署發布、開工／收工約定、手機找回專案、桌機專案 Muse 接手實例、版本與改寫者註明。
+
+## 版本紀錄
+
+- **v1.0（2026-12-25）** 移除 Antigravity 中文化安裝項目，並於網頁頁首標示指南版本與更新日期。
